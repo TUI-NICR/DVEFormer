@@ -64,7 +64,7 @@ IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 
 
 2. Create conda environment and install all dependencies:
     ```bash
-    # option 1: create conda environment from provided YAML file with Python 3.11.0 and PyTorch 2.8 (latest tested version)
+    # option 1: create conda environment from provided YAML file with Python 3.12 and PyTorch 2.8 (latest tested version)
     conda env create -f dveformer_environment_pytorch_2_8.yml
     conda activate dveformer
     ```
@@ -77,7 +77,7 @@ IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 
     # install PyTorch and related packages
     python -m pip install torch==2.8.0 torchvision==0.23.0
 
-    # remaining conda dependencies
+    # remaining pip dependencies
     python -m pip install 'opencv-python==4.12.0.88'
     python -m pip install torchmetrics==1.8.2
     python -m pip install wandb==0.21.1
@@ -628,4 +628,4 @@ python main.py --help
 
 ## Changelog
 **October 15, 2025**
-- Initial release of DVEFormer: Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers
+- initial release of DVEFormer: Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers
