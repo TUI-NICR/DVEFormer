@@ -136,8 +136,13 @@ find ./trained_models -type f -name "dveformer_fullres*.tar.gz" -exec tar -xzf {
 | ScanNet  | valid | 40       | 33.77           | 39.59                  | 49.06               | [Download](https://drive.usercontent.google.com/download?id=1BqsVabSwFDNYRMv20eWB4yXu07FazEAO) |
 | ScanNet  | valid | 20       | 50.16           | 56.57                  | 67.76               | [Download](https://drive.usercontent.google.com/download?id=1dSnkJh-Ker9CQZNQTjVj3IOcoj1zqmWk) |
 | ScanNet  | test  | 20       | -               | -                      | 62.6                | same as above          |
-> The reported metrics differ slightly from the numbers reported in the paper due to refactoring-induced numerical changes and minor bug fixes. The results remain close to the originally published values.
-> Note: As described in the paper, we subtract an alpha-scaled full-image embedding from each Alpha-CLIP segment embedding to suppress scene context. The `--dense-visual-embedding-diff-factor` argument can be used to modify alpha (default 0.65). Leave it unchanged unless you want to reproduce ablations such as alpha = 0.
+
+> [!NOTE]
+> The reported metrics slightly differ from the numbers reported in the paper due to refactoring-induced numerical changes and minor bug fixes. 
+However, the results remain close to the originally published values.
+
+> [!NOTE]
+> As described in the paper, we subtract an alpha-scaled full-image embedding from each Alpha-CLIP segment embedding to suppress scene context. The `--dense-visual-embedding-diff-factor` argument can be used to modify alpha (default 0.65). Leave it unchanged unless you want to reproduce ablations such as alpha = 0.
 
 ### Reduced-resolution model
 [Download](https://drive.usercontent.google.com/download?id=1tkhkEA6RsvjznY-WlWqL3LtAGYU3wse_) and extract the checkpoint to `./trained_models/`.
@@ -161,7 +166,9 @@ find ./trained_models -type f -name "dveformer_reducedres*.tar.gz" -exec tar -xz
 | SUNRGB-D | test  | 37       | 44.01           | 45.71                  | 50.01               | [Download](https://drive.usercontent.google.com/download?id=19FUiUXhzC1o0CuEcJJwLyDbgp-9ypKD9) |
 | ScanNet  | valid | 40       | 33.58           | 39.19                  | 48.75               | [Download](https://drive.usercontent.google.com/download?id=13LplKyltdVLHaALY9NmmFk3Ib1w1veDO) |
 | ScanNet  | valid | 20       | 50.32           | 56.75                  | 67.44               | [Download](https://drive.usercontent.google.com/download?id=1vbg0MnH6VRAg-tiMGaLy1P5uX0blX5sw) |
-> Note: As ScanNet test evaluation can only be done using the official evaluation server, which only allow a single submission, we only provide validation results for this model.
+
+> [!NOTE]
+> As ScanNet test evaluation can only be done using the official evaluation server, which only allow a single submission, we only provide validation results for this model.
 
 
 ## Evaluation
@@ -527,9 +534,10 @@ python inference_samples.py \
     --depth-scale 8 \
     --show-results
 ```
-> Note that the dataset argument is required to determine the correct dataset configuration (classes, colors, ...).
-> The `--dataset-path` is required for text-based and visual mean-based evaluation, as it provides the reference embeddings and is optional. If not provided, both predictions will be skipped.
-> Linear probing is optional as well.
+> [!NOTE]
+> The dataset argument is required to determine the correct dataset configuration (classes, colors, ...).
+The `--dataset-path` is required for text-based and visual mean-based evaluation, as it provides the reference embeddings and is optional. If not provided, both predictions will be skipped.
+Linear probing is optional as well.
 
 ![img](samples/results/sample.png)
 
@@ -547,7 +555,8 @@ Subsequently, you can run `./inference_time.bash` (set `DATASET_PATH` if you wan
 Use `main.py` to train DVEFormer on various dataset combinations or any other dataset that you implemented following the implementation of the provided datasets. 
 Evaluating every dataset during training adds significant overhead, so we only enable evaluation on NYUv2 while training the model.
 
-> Note that training our DVEFormer with our selected SwinV2-T-128 encoder requires 
+> [!NOTE]
+> Training our DVEFormer with our selected SwinV2-T-128 encoder requires 
 pretrained weights. You can download our pretrained weights on ImageNet from 
 [Link](https://drive.usercontent.google.com/download?id=1YzwHYuKfyBX4AD6f8snFKYtId3shvDx3). 
 Alternatively you can directly download it by:
@@ -557,8 +566,8 @@ gdown 1YzwHYuKfyBX4AD6f8snFKYtId3shvDx3 -O trained_models/imagenet_swin_multi_t_
 tar -xzf trained_models/imagenet_swin_multi_t_v2_128.tar.gz -C trained_models
 ```
 
-> Note that we trained all models on NVIDIA A100-SXM4-40GB GPUs with batch 
-size of 4. Training the model on a GPU with less VRAM might not work. 
+> [!NOTE] 
+> We trained all models on NVIDIA A100-SXM4-40GB GPUs with batch size of 4. Training the model on a GPU with less VRAM might not work. 
 
 Example: Train DVEFormer on the mixed dataset combination:
 ```bash
@@ -590,10 +599,13 @@ python main.py \
     --n-epochs 250 \
     --wandb-mode disabled
 ```
-> Note: To train the reduced resolution model append `--dense-visual-embedding-decoder-n-upsamplings 0` to the command.
+> [!TIP]
+To train the reduced resolution model append `--dense-visual-embedding-decoder-n-upsamplings 0` to the command.
 
+> [!NOTE]
 > Dataset concatenation is achieved using `:` as the delimiter.
 The `--subset-train` parameter controls the fraction of each dataset sampled per epoch. For example, setting hypersim to 0.1 draws roughly 10% of its samples each epoch, with the subset potentially changing between epochs.
+
 For more options, we refer to `./dveformer/args.py` or simply run:
 
 ```bash
