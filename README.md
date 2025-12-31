@@ -1,7 +1,7 @@
 # DVEFormer: Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers
 This repository contains the code to our paper 
 "Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers" 
-(Accepted at IROS 2025)
+(IROS 2025 – [IEEE Xplore](https://ieeexplore.ieee.org/document/11245809)).
 
 DVEFormer builds upon [EMSAFormer](https://github.com/TUI-NICR/EMSAFormer) 
 and [EMSANet](https://github.com/TUI-NICR/EMSANet) to efficiently predict 
@@ -21,18 +21,19 @@ The source code is published under Apache 2.0 license, see
 [license file](LICENSE) for details.
 
 > Fischedick, S., Seichter, D., Stephan, B., Schmidt, R., Gross, H.-M.
-*Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers*,
-accepted at IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2025.
+*Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers*, in
+IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 2400-2407, 2025.
 
 <details>
 <summary>BibTeX</summary>
 
 ```bibtex
 @inproceedings{dveformer2025iros,  
-  title={{Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers}},
-  author={Fischedick, S{\"o}hnke and Seichter, Daniel and Stephan, Benedikt and Schmidt, Robin and Gross, Horst-Michael},
-  booktitle={IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
-  year={2025}
+  title     = {{Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers}},
+  author    = {Fischedick, S{\"o}hnke and Seichter, Daniel and Stephan, Benedict and Schmidt, Robin and Gross, Horst-Michael},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {2400-2407},
+  year      = {2025}
 }
 ```
 
