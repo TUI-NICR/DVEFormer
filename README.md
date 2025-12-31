@@ -185,6 +185,10 @@ However, if this evaluation is not of interest, the arguments can be dropped.
 The commands below reproduce the semantic mIoU for text-based, visual mean-based, and linear probing segmentation for the full resolution and lower resolution (1/4 of input resolution) model.
 
 ### NYUv2 (test split, 40 classes)
+
+> [!NOTE]
+> Evaluation using `--validation-batch-size 2` requires at least 21.9 GB of GPU memory, `--validation-batch-size 1` reduces the memory requirement to roughly 16.6 GB.
+
 To evaluate the full resolution model run:
 ```bash
 python main.py \
@@ -220,6 +224,10 @@ Validation results:
 ```
 
 To evaluate the reduced resolution model, add `--dense-visual-embedding-decoder-n-upsamplings 0` and adjust the checkpoint files:
+
+> [!NOTE]
+> Evaluation using `--validation-batch-size 2` requires at least 3.1 GB of GPU memory, `--validation-batch-size 1` reduces the memory requirement to roughly 1.9 GB.
+
 ```bash
 python main.py \
     --dataset nyuv2 \
