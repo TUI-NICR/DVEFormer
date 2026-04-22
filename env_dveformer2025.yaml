@@ -1,4 +1,4 @@
-name: dveformer
+name: dveformer2025
 channels:
   - conda-forge
 dependencies:

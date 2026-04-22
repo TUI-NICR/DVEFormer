@@ -835,6 +835,7 @@ def main(args):
                 dynamic_axes=dynamic_axes,
                 opset_version=args.trt_onnx_opset_version,
                 do_constant_folding=True,
+                dynamo=False,  # new default true might also work
                 kwargs=dummy_input[1]
             )
 

@@ -1,12 +1,12 @@
 # DVEFormer: Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers
 This repository contains the code to our paper 
 "Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers" 
-(Accepted at IROS 2025)
+(IROS 2025 – [IEEE Xplore](https://ieeexplore.ieee.org/document/11245809), [arXiv](https://arxiv.org/abs/2601.00359)).
 
 DVEFormer builds upon [EMSAFormer](https://github.com/TUI-NICR/EMSAFormer) 
 and [EMSANet](https://github.com/TUI-NICR/EMSANet) to efficiently predict 
 dense visual embeddings for scene understanding.
-DVEFormer uses a Swin Transformer encoder and employs knowledge distillation from  [Alpha-CLIP](https://github.com/SunzeY/AlphaCLIP) to learn dense (pixel-wise) visual embeddings. 
+DVEFormer uses a Swin Transformer encoder and employs knowledge distillation from [Alpha-CLIP](https://arxiv.org/abs/2312.03818) to learn dense (pixel-wise) visual embeddings. 
 DVEFormer's dense, text-aligned pixel embeddings supports flexible text-based querying, enable semantic segmentation, and can be integrated into existing 3D mapping pipelines such as [PanopticNDT](https://github.com/TUI-NICR/panoptic-mapping).
 
 ![model architecture](./doc/DVEFormer-model.png)
@@ -20,19 +20,23 @@ as well as measuring the inference time with TensorRT.
 The source code is published under Apache 2.0 license, see 
 [license file](LICENSE) for details.
 
+If you use the source code or the network weights, please cite the following 
+paper ([IEEE Xplore](https://ieeexplore.ieee.org/document/11245809), [arXiv](https://arxiv.org/abs/2601.00359)):
+
 > Fischedick, S., Seichter, D., Stephan, B., Schmidt, R., Gross, H.-M.
-*Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers*,
-accepted at IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2025.
+*Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers*, in
+IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 2400-2407, 2025.
 
 <details>
 <summary>BibTeX</summary>
 
 ```bibtex
 @inproceedings{dveformer2025iros,  
-  title={{Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers}},
-  author={Fischedick, S{\"o}hnke and Seichter, Daniel and Stephan, Benedikt and Schmidt, Robin and Gross, Horst-Michael},
-  booktitle={IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
-  year={2025}
+  title     = {{Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers}},
+  author    = {Fischedick, S{\"o}hnke and Seichter, Daniel and Stephan, Benedict and Schmidt, Robin and Gross, Horst-Michael},
+  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages     = {2400-2407},
+  year      = {2025}
 }
 ```
 
@@ -61,27 +65,35 @@ accepted at IEEE/RSJ International Conference on Intelligent Robots and Systems 
     cd DVEFormer
     ```
 
-2. Create conda environment and install all dependencies:
+2. Create conda environment and install all dependencies:  
+    **Option 1**: Updated environment from 2026 (Python 3.12, PyTorch 2.10.0):
     ```bash
-    # option 1: create conda environment from provided YAML file with Python 3.11.0 and PyTorch 2.8 (latest tested version)
-    conda env create -f dveformer_environment_pytorch_2_8.yml
-    conda activate dveformer
+    conda env create -f env_dveformer2026.yaml   # linux with cuda (sm_70 - sm_120)
+
+    conda activate dveformer2026
     ```
 
+    **Option 2**: Create your own conda environment:
     ```bash
-    # option 2: create conda environment manually
-    conda create -n dveformer python=3.12
-    conda activate dveformer
+    conda create --name "dveformer2026" python=3.12
+    conda activate dveformer2026
 
-    # install PyTorch and related packages
-    python -m pip install torch==2.8.0 torchvision==0.23.0
+    # important dependencies
+    python -m pip install numpy opencv-python matplotlib tqdm
+    python -m pip install torch torchvision
+    python -m pip install torchmetrics
+    python -m pip install wandb
+    python -m pip install gdown
 
-    # remaining conda dependencies
-    python -m pip install 'opencv-python==4.12.0.88'
-    python -m pip install torchmetrics==1.8.2
-    python -m pip install wandb==0.21.1
-    python -m pip install gdown==5.2.0
+    # install patched version of AlphaCLIP that works with setuptools >= 82 and removed pkg_resources
+    # for more details, see: https://github.com/SunzeY/AlphaCLIP/issues/75
+    python -m pip install "git+https://github.com/Tripton/AlphaCLIP.git"
     ```
+
+    **Option 3**: Environment from 2025 - original publication (Python 3.12.12, PyTorch 2.8.0 (sm_70 - sm_120), see 
+    `env_dveformer2025.yaml` for reference) - go back to
+    [ef73eb4](https://github.com/TUI-NICR/DVEFormer/tree/ef73eb4ed5a589cf4557a27d60e712efe2adb4c8) and follow the 
+    instructions given there.
 
 3. Install submodule packages:
     ```bash
@@ -135,8 +147,13 @@ find ./trained_models -type f -name "dveformer_fullres*.tar.gz" -exec tar -xzf {
 | ScanNet  | valid | 40       | 33.77           | 39.59                  | 49.06               | [Download](https://drive.usercontent.google.com/download?id=1BqsVabSwFDNYRMv20eWB4yXu07FazEAO) |
 | ScanNet  | valid | 20       | 50.16           | 56.57                  | 67.76               | [Download](https://drive.usercontent.google.com/download?id=1dSnkJh-Ker9CQZNQTjVj3IOcoj1zqmWk) |
 | ScanNet  | test  | 20       | -               | -                      | 62.6                | same as above          |
-> The reported metrics differ slightly from the numbers reported in the paper due to refactoring-induced numerical changes and minor bug fixes. The results remain close to the originally published values.
-> Note: As described in the paper, we subtract an alpha-scaled full-image embedding from each Alpha-CLIP segment embedding to suppress scene context. The `--dense-visual-embedding-diff-factor` argument can be used to modify alpha (default 0.65). Leave it unchanged unless you want to reproduce ablations such as alpha = 0.
+
+> [!NOTE]
+> The reported metrics slightly differ from the numbers reported in the paper due to refactoring-induced numerical changes and minor bug fixes. 
+However, the results remain close to the originally published values.
+
+> [!NOTE]
+> As described in the paper, we subtract an alpha-scaled full-image embedding from each Alpha-CLIP segment embedding to suppress scene context. The `--dense-visual-embedding-diff-factor` argument can be used to modify alpha (default 0.65). Leave it unchanged unless you want to reproduce ablations such as alpha = 0.
 
 ### Reduced-resolution model
 [Download](https://drive.usercontent.google.com/download?id=1tkhkEA6RsvjznY-WlWqL3LtAGYU3wse_) and extract the checkpoint to `./trained_models/`.
@@ -160,7 +177,9 @@ find ./trained_models -type f -name "dveformer_reducedres*.tar.gz" -exec tar -xz
 | SUNRGB-D | test  | 37       | 44.01           | 45.71                  | 50.01               | [Download](https://drive.usercontent.google.com/download?id=19FUiUXhzC1o0CuEcJJwLyDbgp-9ypKD9) |
 | ScanNet  | valid | 40       | 33.58           | 39.19                  | 48.75               | [Download](https://drive.usercontent.google.com/download?id=13LplKyltdVLHaALY9NmmFk3Ib1w1veDO) |
 | ScanNet  | valid | 20       | 50.32           | 56.75                  | 67.44               | [Download](https://drive.usercontent.google.com/download?id=1vbg0MnH6VRAg-tiMGaLy1P5uX0blX5sw) |
-> Note: As ScanNet test evaluation can only be done using the official evaluation server, which only allow a single submission, we only provide validation results for this model.
+
+> [!NOTE]
+> As ScanNet test evaluation can only be done using the official evaluation server, which only allow a single submission, we only provide validation results for this model.
 
 
 ## Evaluation
@@ -184,6 +203,10 @@ However, if this evaluation is not of interest, the arguments can be dropped.
 The commands below reproduce the semantic mIoU for text-based, visual mean-based, and linear probing segmentation for the full resolution and lower resolution (1/4 of input resolution) model.
 
 ### NYUv2 (test split, 40 classes)
+
+> [!NOTE]
+> Evaluation using `--validation-batch-size 2` requires at least 21.9 GB of GPU memory, `--validation-batch-size 1` reduces the memory requirement to roughly 16.6 GB.
+
 To evaluate the full resolution model run:
 ```bash
 python main.py \
@@ -219,6 +242,10 @@ Validation results:
 ```
 
 To evaluate the reduced resolution model, add `--dense-visual-embedding-decoder-n-upsamplings 0` and adjust the checkpoint files:
+
+> [!NOTE]
+> Evaluation using `--validation-batch-size 2` requires at least 3.1 GB of GPU memory, `--validation-batch-size 1` reduces the memory requirement to roughly 1.9 GB.
+
 ```bash
 python main.py \
     --dataset nyuv2 \
@@ -518,9 +545,10 @@ python inference_samples.py \
     --depth-scale 8 \
     --show-results
 ```
-> Note that the dataset argument is required to determine the correct dataset configuration (classes, colors, ...).
-> The `--dataset-path` is required for text-based and visual mean-based evaluation, as it provides the reference embeddings and is optional. If not provided, both predictions will be skipped.
-> Linear probing is optional as well.
+> [!NOTE]
+> The dataset argument is required to determine the correct dataset configuration (classes, colors, ...).
+The `--dataset-path` is required for text-based and visual mean-based evaluation, as it provides the reference embeddings and is optional. If not provided, both predictions will be skipped.
+Linear probing is optional as well.
 
 ![img](samples/results/sample.png)
 
@@ -538,7 +566,8 @@ Subsequently, you can run `./inference_time.bash` (set `DATASET_PATH` if you wan
 Use `main.py` to train DVEFormer on various dataset combinations or any other dataset that you implemented following the implementation of the provided datasets. 
 Evaluating every dataset during training adds significant overhead, so we only enable evaluation on NYUv2 while training the model.
 
-> Note that training our DVEFormer with our selected SwinV2-T-128 encoder requires 
+> [!NOTE]
+> Training our DVEFormer with our selected SwinV2-T-128 encoder requires 
 pretrained weights. You can download our pretrained weights on ImageNet from 
 [Link](https://drive.usercontent.google.com/download?id=1YzwHYuKfyBX4AD6f8snFKYtId3shvDx3). 
 Alternatively you can directly download it by:
@@ -548,8 +577,8 @@ gdown 1YzwHYuKfyBX4AD6f8snFKYtId3shvDx3 -O trained_models/imagenet_swin_multi_t_
 tar -xzf trained_models/imagenet_swin_multi_t_v2_128.tar.gz -C trained_models
 ```
 
-> Note that we trained all models on NVIDIA A100-SXM4-40GB GPUs with batch 
-size of 4. Training the model on a GPU with less VRAM might not work. 
+> [!NOTE] 
+> We trained all models on NVIDIA A100-SXM4-40GB GPUs with batch size of 4. Training the model on a GPU with less VRAM might not work. 
 
 Example: Train DVEFormer on the mixed dataset combination:
 ```bash
@@ -581,10 +610,13 @@ python main.py \
     --n-epochs 250 \
     --wandb-mode disabled
 ```
-> Note: To train the reduced resolution model append `--dense-visual-embedding-decoder-n-upsamplings 0` to the command.
+> [!TIP]
+To train the reduced resolution model append `--dense-visual-embedding-decoder-n-upsamplings 0` to the command.
 
+> [!NOTE]
 > Dataset concatenation is achieved using `:` as the delimiter.
 The `--subset-train` parameter controls the fraction of each dataset sampled per epoch. For example, setting hypersim to 0.1 draws roughly 10% of its samples each epoch, with the subset potentially changing between epochs.
+
 For more options, we refer to `./dveformer/args.py` or simply run:
 
 ```bash
@@ -626,5 +658,16 @@ python main.py --help
 ```
 
 ## Changelog
-**October 15, 2025**
-- Initial release of DVEFormer: Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers
+**Apr 21, 2026**
+- update citation
+- bump `lib/nicr-multitask-scene-analysis` to version 0.3.1:
+  - fixes rare crash in DenseVisualEmbeddingTaskHelper when data augmentation led to having no valid embedding index 
+    at all for the whole batch
+- bump `lib/nicr-scene-analysis-datasets` to version 0.9.0:
+- fix off-by-one issue for `--validation-force-interval` argument and force validation at the end of training
+- force dynamo = False in torch.onnx.export for now
+- use new github markdown alerts
+- add more recent environment (`env_dveformer2026.yaml`) with Python 3.12 and latest tested PyTorch 2.10.0
+
+**Oct 15, 2025**
+- initial release of DVEFormer: Efficient Prediction of Dense Visual Embeddings via Distillation and RGB-D Transformers
